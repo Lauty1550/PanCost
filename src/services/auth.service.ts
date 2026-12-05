@@ -1,7 +1,7 @@
-const API_URL = import.meta.env.VITE_API_URL + "/auth/google";
+const API_URL = import.meta.env.VITE_API_URL + "/auth";
 
 export async function authGoogle(credential: unknown) {
-  const response = await fetch(`${API_URL}`, {
+  const response = await fetch(`${API_URL}/google`, {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
@@ -35,4 +35,18 @@ export async function logOut() {
     method: "POST",
     credentials: "include",
   });
+}
+
+export async function authGuest() {
+  const response = await fetch(`${API_URL}/guest`, {
+    method: "POST",
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("No se pudo iniciar como invitado");
+  }
+
+  const { user } = await response.json();
+  return user;
 }
